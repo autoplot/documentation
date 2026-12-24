@@ -252,15 +252,19 @@ can be used as tags:
     other than the examples.
   - labels - an array which must be the same length as the enumerated
     values (values).
-  - min - formatted datum (e.g. "5 km") indicating the minimum allowed value
-  - max - formatted datum indicating the maximum allowed value
+  - min - formatted datum (e.g. "5 km") indicating the minimum allowed value.  For ranges the entire range must be greater than or equal to this value.
+  - max - formatted datum indicating the maximum allowed value.  For ranges the entire range must be less than than or equal to this value.
   - regex - regular expression which the string must match
   - glob - glob (e.g. *.cdf) the string (or file) must match
   - format - the input is reformatted using this, as a way to constrain input.  For example $Y-$m-$d will
     reformat the time range entered to the first day of the interval
+  - minWidth - the input range can be no shorter than this. 
+  - maxWidth - the input range can be no longer than this. 
 
 Note also when the default type is integer and the allowed values are [1,0] (True and False in Jython) then
 the value is a boolean and will be controlled with a checkbox.
+
+Note that these constraints are not necessarily tested, but their use is still encouraged.
 
 ## TimeSeriesBrowse
 
